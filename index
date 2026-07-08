@@ -4,637 +4,371 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>مطبخ ومطعم الملكي - غزة | المنيو الرقمي الفاخر</title>
-    <!-- خط القاهرة الفخم وأيقونات Font Awesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- مكتبة توليد الـ QR Code ديناميكياً -->
+    <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    
-    <style>
-        :root {
-            --primary: #D4AF37;       
-            --primary-hover: #AA820A; 
-            --dark-bg: #0F0F11;       
-            --card-bg: #18181C;       
-            --text-main: #FFFFFF;     
-            --text-muted: #A0A0A5;   
-            --success: #2ECC71;      
-            --danger: #E74C3C;       
-            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--dark-bg);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* شريط التنقل العلوي - متوافق مع شاشات الهواتف والـ 3 أزرار */
-        .system-nav {
-            background: rgba(24, 24, 28, 0.9);
-            backdrop-filter: blur(15px);
-            position: fixed;
-            top: 0; right: 0; left: 0;
-            height: auto;
-            min-height: 70px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 4%;
-            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-            z-index: 1000;
-            gap: 12px;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-logo img {
-            width: 45px; height: 45px;
-            border-radius: 50%;
-            border: 2px solid var(--primary);
-            object-fit: cover;
-            background-color: #000;
-        }
-
-        .nav-logo h2 {
-            font-size: 15px; font-weight: 900;
-            background: linear-gradient(45deg, #fff, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-switches {
-            display: flex; gap: 6px; flex-wrap: wrap;
-        }
-
-        .switch-btn {
-            background: transparent;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            color: var(--text-main);
-            padding: 6px 12px;
-            border-radius: 30px;
-            font-size: 11px; font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex; align-items: center; gap: 5px;
-        }
-
-        .switch-btn.active, .switch-btn:hover {
-            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-            color: #000; font-weight: 700;
-            border-color: transparent;
-        }
-
-        /* حاوية المحتوى الرئيسي بهوامش مرنة للجوال */
-        .main-content {
-            margin-top: 110px;
-            padding: 0 3% 40px 3%;
-            min-height: calc(100vh - 110px);
-        }
-
-        @media (max-width: 580px) {
-            .system-nav { justify-content: center; text-align: center; }
-            .main-content { margin-top: 140px; }
-        }
-
-        /* الهيدر الترحيبي */
-        .hero-banner {
-            text-align: center;
-            padding: 15px 10px 25px 10px;
-            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
-        }
-
-        .hero-banner img {
-            width: 100px; height: 100px;
-            border-radius: 50%;
-            border: 2px solid var(--primary);
-            margin-bottom: 12px;
-            object-fit: cover;
-        }
-
-        .hero-banner h1 { font-size: 22px; font-weight: 900; }
-        .hero-banner p { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
-
-        /* تصنيفات طعام مرنة تدعم السحب اللمسي بامتياز */
-        .categories-carousel {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 5px 5px 15px 5px;
-            margin-bottom: 20px;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-        .categories-carousel::-webkit-scrollbar { display: none; }
-
-        .category-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255,255,255,0.05);
-            padding: 10px 20px;
-            border-radius: 14px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: var(--transition);
-            display: flex; align-items: center; gap: 8px;
-            font-size: 13px; font-weight: 600;
-        }
-
-        .category-card.active {
-            background: rgba(212, 175, 55, 0.15);
-            border-color: var(--primary);
-        }
-
-        /* شبكة المنتجات المستجيبة للجوال */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        @media (max-width: 480px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.04);
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .product-image-container {
-            width: 100%; height: 180px;
-            overflow: hidden;
-            position: relative;
-            background: #121215;
-            display: flex; justify-content: center; align-items: center;
-        }
-
-        .product-image-container img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-        }
-
-        .image-fallback {
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, #1e1e24, #121215);
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            color: var(--primary); gap: 10px;
-        }
-
-        .product-badge {
-            position: absolute; top: 12px; right: 12px;
-            background: rgba(0,0,0,0.75);
-            backdrop-filter: blur(5px);
-            padding: 3px 10px; border-radius: 20px;
-            font-size: 10px; color: var(--primary);
-            border: 1px solid var(--primary);
-            z-index: 5;
-        }
-
-        .product-body { padding: 16px; }
-        .product-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-        
-        .product-desc {
-            font-size: 12px; color: var(--text-muted);
-            height: 38px; overflow: hidden;
-            margin-bottom: 15px; display: -webkit-box;
-            -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-        }
-
-        .product-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px;
-        }
-
-        .product-price { font-size: 18px; font-weight: 900; color: var(--primary); }
-        .product-price span { font-size: 11px; font-weight: 400; color: var(--text-muted); }
-
-        .order-action-btn {
-            background: linear-gradient(135deg, #222, #111);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 6px 14px; border-radius: 10px;
-            font-size: 12px; font-weight: 600; cursor: pointer;
-            display: flex; align-items: center; gap: 5px;
-        }
-
-        /* ==================== الأقسام المخفية تلقائياً ==================== */
-        .admin-section, .waiter-section { display: none; }
-        
-        .dashboard-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 25px;
-        }
-        @media (max-width: 768px) { .dashboard-grid { grid-template-columns: 1fr; } }
-
-        .luxury-widget {
-            background: var(--card-bg); border-radius: 20px; padding: 16px;
-            border: 1px solid rgba(255,255,255,0.04);
-        }
-
-        .qr-wrapper {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 15px;
-            background: rgba(255,255,255,0.02); padding: 12px; border-radius: 14px;
-        }
-
-        .crud-container {
-            display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px;
-        }
-        @media (max-width: 991px) { .crud-container { grid-template-columns: 1fr; } }
-
-        /* ستايل النماذج */
-        .luxury-form { background: var(--card-bg); padding: 25px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.04); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .luxury-form-waiter { max-width: 600px; margin: 0 auto; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; background: #0F0F11; border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 12px; padding: 12px; color: #fff; font-size: 13px; outline: none; transition: var(--transition);
-        }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--primary); box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
-        }
-
-        .btn-submit-luxury {
-            width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-            color: #000; font-weight: 700; font-size: 14px; padding: 12px; border: none; border-radius: 12px; cursor: pointer; transition: var(--transition);
-        }
-        .btn-submit-luxury:hover { transform: translateY(-2px); opacity: 0.95; }
-
-        /* ستايل الجداول */
-        .table-wrapper { background: var(--card-bg); border-radius: 20px; padding: 16px; overflow-x: auto; }
-        .luxury-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: right; min-width: 400px; }
-        .luxury-table th, .luxury-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.03); }
-        
-        .action-icon-btn {
-            width: 28px; height: 28px; border-radius: 6px; border: none; color: #fff; font-size: 11px; margin-left: 3px; cursor: pointer;
-        }
-        .btn-tbl-edit { background: rgba(52, 152, 219, 0.15); color: #3498db; }
-        .btn-tbl-delete { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
-
-        .live-notifications li {
-            background: rgba(255,255,255,0.02); padding: 10px; margin-bottom: 8px; border-radius: 8px; border-right: 3px solid var(--primary); display: flex; justify-content: space-between; align-items: center;
-        }
-    </style>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <img src="images/logo.jpeg" alt="الملكي" class="preloader-logo">
+            <div class="preloader-spinner"></div>
+            <p class="preloader-text">جاري تحميل المنيو الملكي...</p>
+        </div>
+    </div>
+
     <!-- شريط التنقل العلوي -->
-    <nav class="system-nav">
+    <nav class="system-nav" id="main-nav">
         <div class="nav-logo">
-            <img src="images/logo.jpeg" alt="مطبخ ومطعم الملكي" onerror="this.style.display='none'">
-            <div>
-                <h2>مـطبـخ ومـطـعـم الـمـلـكـي</h2>
-                <p style="font-size: 9px; color: var(--text-muted);"><i class="fas fa-crown" style="color:var(--primary)"></i> في غزة</p>
+            <img src="images/logo.jpeg" alt="مطبخ ومطعم الملكي">
+            <div class="nav-logo-text">
+                <h2>مطبخ ومطعم الملكي</h2>
+                <p><i class="fas fa-crown"></i> تجربة طعام ملكية في غزة</p>
             </div>
         </div>
-        <div class="nav-switches">
-            <button class="switch-btn active" id="btn-cust" onclick="toggleAppView('customer')"><i class="fas fa-store"></i> المنيو</button>
-            <button class="switch-btn" id="btn-waiter" onclick="toggleAppView('waiter')"><i class="fas fa-clipboard-list"></i> طلبيات</button>
-            <button class="switch-btn" id="btn-adm" onclick="toggleAppView('admin')"><i class="fas fa-shield-halved"></i> الإدارة</button>
+        <div class="nav-center">
+            <div class="nav-switches">
+                <button class="switch-btn active" id="btn-cust" onclick="toggleAppView('customer')">
+                    <i class="fas fa-utensils"></i> <span>المنيو</span>
+                </button>
+                <button class="switch-btn" id="btn-waiter" onclick="toggleAppView('waiter')">
+                    <i class="fas fa-clipboard-list"></i> <span>الطلبيات</span>
+                </button>
+                <button class="switch-btn" id="btn-adm" onclick="toggleAppView('admin')">
+                    <i class="fas fa-shield-halved"></i> <span>الإدارة</span>
+                </button>
+            </div>
         </div>
+        <div class="nav-user">
+            <span class="user-pill" id="user-pill">
+                <i class="fas fa-user-circle"></i> غير مسجل
+            </span>
+            <button class="nav-auth-btn" id="auth-btn" onclick="openLogin()">
+                <i class="fas fa-sign-in-alt"></i> دخول
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav" id="mobile-nav">
+        <button class="mob-nav-btn active" id="mob-btn-cust" onclick="toggleAppView('customer')">
+            <i class="fas fa-utensils"></i>
+            <span>المنيو</span>
+        </button>
+        <button class="mob-nav-btn" id="mob-btn-waiter" onclick="toggleAppView('waiter')">
+            <i class="fas fa-clipboard-list"></i>
+            <span>الطلبيات</span>
+        </button>
+        <button class="mob-nav-btn" id="mob-btn-adm" onclick="toggleAppView('admin')">
+            <i class="fas fa-shield-halved"></i>
+            <span>الإدارة</span>
+        </button>
+        <button class="mob-nav-btn" id="mob-btn-user" onclick="openLogin()">
+            <i class="fas fa-user-circle"></i>
+            <span>حسابي</span>
+        </button>
     </nav>
 
     <!-- المحتوى الرئيسي -->
     <main class="main-content">
         
         <!-- 1. واجهة الزبون (المنيو) -->
-        <div id="view-customer">
-            <div class="hero-banner">
-                <img src="images/logo.jpeg" alt="مطبخ ومطعم الملكي" onerror="this.removeAttribute('src'); this.style.background='var(--card-bg)';">
-                <h1>قائمة المأكولات الملكية</h1>
-                <p><i class="fas fa-location-dot" style="color:var(--primary)"></i> غزة - الرمال - شارع الشهداء</p>
+        <section id="view-customer" class="view-section active-view">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-logo-wrapper">
+                        <img src="images/logo.jpeg" alt="مطبخ ومطعم الملكي" class="hero-logo">
+                        <div class="hero-logo-glow"></div>
+                    </div>
+                    <h1 class="hero-title">مطبخ ومطعم الملكي</h1>
+                    <p class="hero-subtitle">أشهى المأكولات الفلسطينية الأصيلة بلمسة ملكية</p>
+                    <div class="hero-info">
+                        <span><i class="fas fa-location-dot"></i> غزة - مدخل النصيرات  - الشارع  الرئيسي</span>
+                        <span><i class="fas fa-clock"></i> يومياً من 10 صباحاً - 12 مساءً</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Title -->
+            <div class="section-header">
+                <h2><i class="fas fa-book-open"></i> قائمة الطعام</h2>
+                <p>اكتشف أشهى الأطباق المحضرة بعناية ملكية</p>
             </div>
 
             <!-- تصنيفات الطعام -->
-            <div class="categories-carousel">
-                <div class="category-card active" onclick="filterMenu('الكل', this)"><i class="fas fa-border-all"></i> الكل</div>
-                <div class="category-card" onclick="filterMenu('مأكولات', this)"><i class="fas fa-utensils"></i> الوجبات</div>
-                <div class="category-card" onclick="filterMenu('مشروبات', this)"><i class="fas fa-glass-water"></i> المشروبات</div>
-                <div class="category-card" onclick="filterMenu('حلويات', this)"><i class="fas fa-ice-cream"></i> الحلويات</div>
-                <div class="category-card" onclick="filterMenu('سلطات', this)"><i class="fas fa-leaf"></i> السلطات</div>
-                <div class="category-card" onclick="filterMenu('مقبلات', this)"><i class="fas fa-bowl-food"></i> المقبلات</div>
+            <div class="categories-wrapper">
+                <div class="categories-carousel" id="categories-carousel">
+                    <button class="category-chip active" onclick="filterMenu('الكل', this)">
+                        <i class="fas fa-border-all"></i> الكل
+                    </button>
+                    <button class="category-chip" onclick="filterMenu('مأكولات', this)">
+                        <i class="fas fa-drumstick-bite"></i> الوجبات
+                    </button>
+                    <button class="category-chip" onclick="filterMenu('مشروبات', this)">
+                        <i class="fas fa-glass-water"></i> المشروبات
+                    </button>
+                    <button class="category-chip" onclick="filterMenu('حلويات', this)">
+                        <i class="fas fa-cake-candles"></i> الحلويات
+                    </button>
+                    <button class="category-chip" onclick="filterMenu('سلطات', this)">
+                        <i class="fas fa-leaf"></i> السلطات
+                    </button>
+                    <button class="category-chip" onclick="filterMenu('مقبلات', this)">
+                        <i class="fas fa-bowl-food"></i> المقبلات
+                    </button>
+                </div>
             </div>
 
-            <!-- شبكة استعراض المنيو للزبون -->
+            <!-- شبكة المنتجات -->
             <div class="products-grid" id="customer-products-view"></div>
-        </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-menu" style="display:none;">
+                <i class="fas fa-utensils"></i>
+                <h3>لا توجد أصناف في هذا القسم</h3>
+                <p>جرب قسم آخر من القائمة</p>
+            </div>
+        </section>
 
         <!-- 2. واجهة طلبيات القرصون -->
-        <div id="view-waiter" class="waiter-section">
-            <div class="luxury-form luxury-form-waiter">
-                <h3 style="font-size: 18px; margin-bottom: 20px; color: var(--primary); text-align: center;"><i class="fas fa-paper-plane"></i> نظام تسجيل طلبات الطاولات</h3>
-                <form id="waiter-order-form" onsubmit="processWaiterOrderSubmit(event)">
-                    
-                    <div class="form-group">
-                        <label><i class="fas fa-utensils"></i> اختر الوجبة / الصنف</label>
-                        <select id="waiter-form-item" required></select>
+        <section id="view-waiter" class="view-section">
+            <div class="section-header">
+                <h2><i class="fas fa-paper-plane"></i> نظام تسجيل الطلبات</h2>
+                <p>سجّل طلبات الطاولات وأرسلها مباشرة للمطبخ</p>
+            </div>
+            
+            <div class="waiter-form-container">
+                <form id="waiter-order-form" class="luxury-form" onsubmit="processWaiterOrderSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-utensils"></i> اختر الوجبة / الصنف</label>
+                            <select id="waiter-form-item" required>
+                                <option value="">-- اختر صنف --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-chair"></i> رقم الطاولة</label>
+                            <input type="number" id="waiter-form-table" placeholder="مثال: 5" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-list-ol"></i> الكمية</label>
+                            <input type="number" id="waiter-form-qty" value="1" min="1" required>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label><i class="fas fa-chair"></i> رقم الطاولة</label>
-                        <input type="number" id="waiter-form-table" placeholder="مثال: 5" min="1" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label><i class="fas fa-list-ol"></i> الكمية</label>
-                        <input type="number" id="waiter-form-qty" value="1" min="1" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label><i class="fas fa-comment-dots"></i> ملاحظات الإضافة والتجهيز</label>
+                        <label><i class="fas fa-comment-dots"></i> ملاحظات إضافية</label>
                         <textarea id="waiter-form-notes" rows="3" placeholder="مثال: بدون بصل، زيادة شطة، العصير بعد الأكل..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn-submit-luxury">إرسال الطلب للمطبخ الملكي</button>
+                    <button type="submit" class="btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> إرسال الطلب للمطبخ
+                    </button>
                 </form>
             </div>
-        </div>
+        </section>
 
         <!-- 3. لوحة تحكم الأدمن -->
-        <div id="view-admin" class="admin-section">
-            <div class="dashboard-grid">
-                <div class="luxury-widget">
-                    <div class="widget-header" style="margin-bottom: 12px; font-weight: bold; color: var(--primary);">
-                        <i class="fas fa-bolt"></i> الطلبات الواردة الحية (الزبائن + الطاولات)
-                    </div>
-                    <ul class="live-notifications" id="admin-notifications-container" style="list-style:none; max-height:160px; overflow-y:auto; font-size:12px;">
-                        <li>لا توجد طلبات حية حالياً...</li>
-                    </ul>
-                </div>
-
-                <div class="luxury-widget">
-                    <div class="widget-header" style="margin-bottom: 12px; font-weight: bold; color: var(--primary);">
-                        <i class="fas fa-qrcode"></i> باركود المنيو الخاص بالطاولات
-                    </div>
-                    <div class="qr-wrapper">
-                        <div id="qrcode-canvas" style="background:#fff; padding:6px; border-radius:10px;"></div>
-                        <p style="font-size:11px; color:var(--text-muted); flex:1;">يقرأ النظام تلقائياً رابط موقعك الحالي عند رفعه على الاستضافة لتوليد باركود صحيح وطباعته ليفتحه الزبون مباشرة من طاولته.</p>
-                    </div>
-                </div>
+        <section id="view-admin" class="view-section">
+            <div class="section-header">
+                <h2><i class="fas fa-gauge-high"></i> لوحة التحكم</h2>
+                <p>إدارة المنيو والطلبات الواردة</p>
             </div>
 
-            <div class="crud-container">
-                <div class="luxury-form">
-                    <h4 id="form-action-title" style="font-size:14px; margin-bottom:15px; color:var(--primary);"><i class="fas fa-plus-circle"></i> إضافة صنف جديد للمنيو</h4>
-                    <form id="main-crud-form" onsubmit="processFormSubmit(event)">
-                        <input type="hidden" id="form-item-id">
-                        <div class="form-group"><label>اسم الصنف</label><input type="text" id="form-name" required></div>
-                        <div class="form-group">
-                            <label>القسم</label>
-                            <select id="form-category" required>
-                                <option value="مأكولات">الوجبات الرئيسية</option>
-                                <option value="مشروبات">المشروبات الفاخرة</option>
-                                <option value="حلويات">الحلويات الملكية</option>
-                                <option value="سلطات">السلطات الطازجة</option>
-                                <option value="مقبلات">المقبلات</option>
-                            </select>
+            <div class="admin-dashboard">
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="stat-items">0</span>
+                            <span class="stat-label">أصناف المنيو</span>
                         </div>
-                        <div class="form-group"><label>رابط الصورة</label><input type="url" id="form-image" placeholder="https://..."></div>
-                        <div class="form-group"><label>السعر (شيكل)</label><input type="number" id="form-price" required></div>
-                        <div class="form-group"><label>المكونات</label><textarea id="form-description" rows="2" required></textarea></div>
-                        <button type="submit" class="btn-submit-luxury" id="btn-form-submit">نشر وتحديث بالمنيو</button>
-                    </form>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="stat-orders">0</span>
+                            <span class="stat-label">طلبات جديدة</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-qrcode"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number">QR</span>
+                            <span class="stat-label">باركود المنيو</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="table-wrapper">
-                    <table class="luxury-table">
-                        <thead><tr><th>الصنف</th><th>القسم</th><th>السعر</th><th>التحكم</th></tr></thead>
-                        <tbody id="admin-table-rows"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <script>
-        const defaultAppDatabase = [
-            { id: 101, name: "قدرة غزاوي باللحم البلدي", category: "مأكولات", price: 65, desc: "أرز متبل مجهز بالسمن البلدي والحمص وثوم الطابون المشوي مع لحم خروف بلدي طازج ومكسرات.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" },
-            { id: 102, name: "مسخن طابون فلسطيني ملكي", category: "مأكولات", price: 45, desc: "خبز طابون طازج غارق بزيت الزيتون البكر، مغطى بالبصل المكرمل والسماق الفاخر والدجاج المحمر.", img: "https://images.unsplash.com/photo-1608039755401-742074f0548d?w=500&q=80" },
-            { id: 103, name: "منسف بلدي بالجميد الكركي", category: "مأكولات", price: 70, desc: "لحم بلدي مطبوخ بالجميد الأصيل يقدم فوق خبز الشراك والأرز الأصفر المزين باللوز المقلي.", img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=500&q=80" },
-            { id: 201, name: "ليمون بالنعناع مثلج (سموذي)", category: "مشروبات", price: 8, desc: "عصير الليمون الطازج المخفوق مع أوراق النعناع الخضراء والثلج المجروش.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80" },
-            { id: 301, name: "كنافة نابلسية بالجبن العكاوي", category: "حلويات", price: 15, desc: "تُحضر على نار هادئة وتزين بالفستق الحلبي وقطر الورد الملكي الفاخر.", img: "https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&q=80" }
-        ];
-
-        let currentMenuData = JSON.parse(localStorage.getItem('almalaki_vector_db')) || defaultAppDatabase;
-        let activeOrdersData = JSON.parse(localStorage.getItem('almalaki_luxury_orders')) || [];
-
-        window.addEventListener('DOMContentLoaded', () => { 
-            generateLiveAppQRCode(); 
-            buildCustomerMenuUI('الكل'); 
-            populateWaiterItemsDropdown();
-        });
-
-        function generateLiveAppQRCode() {
-            const qrContainer = document.getElementById("qrcode-canvas");
-            if(!qrContainer) return;
-            qrContainer.innerHTML = "";
-            let currentSiteUrl = window.location.href;
-            if(currentSiteUrl.startsWith('file:///')) { currentSiteUrl = "https://almalaki-menu.netlify.app"; }
-            new QRCode(qrContainer, { text: currentSiteUrl, width: 85, height: 85, colorDark: "#000000", colorLight: "#ffffff" });
-        }
-
-        // دالة التنقل بين الـ 3 واجهات
-        function toggleAppView(targetView) {
-            const custBtn = document.getElementById('btn-cust');
-            const waiterBtn = document.getElementById('btn-waiter');
-            const admBtn = document.getElementById('btn-adm');
-            
-            const custSection = document.getElementById('view-customer');
-            const waiterSection = document.getElementById('view-waiter');
-            const admSection = document.getElementById('view-admin');
-
-            // إخفاء الكل أولاً
-            custSection.style.display = 'none';
-            waiterSection.style.display = 'none';
-            admSection.style.display = 'none';
-            
-            custBtn.classList.remove('active');
-            waiterBtn.classList.remove('active');
-            admBtn.classList.remove('active');
-
-            // إظهار القسم المطلوب
-            if(targetView === 'customer') {
-                custSection.style.display = 'block';
-                custBtn.classList.add('active');
-                buildCustomerMenuUI('الكل');
-            } else if(targetView === 'waiter') {
-                waiterSection.style.display = 'block';
-                waiterBtn.classList.add('active');
-                populateWaiterItemsDropdown(); // تحديث قائمة الطعام المتاحة للقرصون
-            } else if(targetView === 'admin') {
-                admSection.style.display = 'block';
-                admBtn.classList.add('active');
-                buildAdminTableUI(); 
-                buildNotificationsUI(); 
-                generateLiveAppQRCode();
-            }
-        }
-
-        // تعبئة قائمة وجبات القرصون من قاعدة البيانات بشكل ديناميكي
-        function populateWaiterItemsDropdown() {
-            const selectDropdown = document.getElementById('waiter-form-item');
-            selectDropdown.innerHTML = currentMenuData.map(item => `<option value="${item.name}">${item.name} (${item.price} شيكل)</option>`).join('');
-        }
-
-        // معالجة إرسال طلب القرصون
-        function processWaiterOrderSubmit(e) {
-            e.preventDefault();
-            const itemName = document.getElementById('waiter-form-item').value;
-            const tableNum = document.getElementById('waiter-form-table').value;
-            const qty = document.getElementById('waiter-form-qty').value;
-            const notes = document.getElementById('waiter-form-notes').value || "بدون ملاحظات";
-
-            const timeString = new Date().toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
-            
-            // إضافة نص الطلب بتفاصيل الطاولة والكمية والملاحظات لتظهر عند المدير
-            activeOrdersData.unshift({ 
-                text: `🍽️ طاولة ${tableNum} ◄ ${itemName} (العدد: ${qty}) [ملاحظة: ${notes}]`, 
-                time: timeString 
-            });
-            
-            localStorage.setItem('almalaki_luxury_orders', JSON.stringify(activeOrdersData));
-            document.getElementById('waiter-order-form').reset();
-            alert(`✅ تم إرسال طلب طاولة رقم ${tableNum} بنجاح إلى الإدارة!`);
-        }
-
-        function handleImageError(imgElement, category) {
-            const container = imgElement.parentElement;
-            imgElement.style.display = 'none';
-            const fallback = document.createElement('div');
-            fallback.className = 'image-fallback';
-            fallback.innerHTML = `<i class="fas fa-utensils"></i><span style="font-size:10px;">مطبخ الملكي</span>`;
-            container.appendChild(fallback);
-        }
-
-        function buildCustomerMenuUI(filterKey = 'الكل') {
-            const container = document.getElementById('customer-products-view');
-            container.innerHTML = '';
-            const dataToRender = filterKey === 'الكل' ? currentMenuData : currentMenuData.filter(item => item.category === filterKey);
-
-            dataToRender.forEach(item => {
-                container.innerHTML += `
-                    <div class="product-card">
-                        <div class="product-image-container">
-                            <span class="product-badge">${item.category}</span>
-                            <img src="${item.img || ''}" alt="${item.name}" onerror="handleImageError(this, '${item.category}')">
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Live Orders -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt"></i> الطلبات الواردة الحية</h3>
+                            <span class="badge" id="orders-badge">0</span>
                         </div>
-                        <div class="product-body">
-                            <h3 class="product-title">${item.name}</h3>
-                            <p class="product-desc">${item.desc}</p>
-                            <div class="product-footer">
-                                <div class="product-price">${item.price} <span>شيكل</span></div>
-                                <button class="order-action-btn" onclick="fireCustomerOrder('${item.name}')"><i class="fas fa-bell-concierge"></i> اطلب</button>
+                        <ul class="orders-list" id="admin-notifications-container">
+                            <li class="order-empty">
+                                <i class="fas fa-inbox"></i>
+                                <span>لا توجد طلبات واردة حالياً</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- QR Code -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-qrcode"></i> باركود المنيو</h3>
+                        </div>
+                        <div class="qr-section">
+                            <div id="qrcode-canvas" class="qr-canvas"></div>
+                            <p class="qr-desc">اطبع هذا الباركود وضعه على الطاولات ليتمكن الزبائن من فتح المنيو مباشرة من هواتفهم</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRUD Section -->
+                <div class="crud-section">
+                    <div class="crud-grid">
+                        <!-- Add/Edit Form -->
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3 id="form-action-title"><i class="fas fa-plus-circle"></i> إضافة صنف جديد</h3>
+                            </div>
+                            <form id="main-crud-form" class="crud-form" onsubmit="processFormSubmit(event)">
+                                <input type="hidden" id="form-item-id">
+                                <div class="form-group">
+                                    <label>اسم الصنف</label>
+                                    <input type="text" id="form-name" placeholder="مثال: شاورما لحم ملكية" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>القسم</label>
+                                        <select id="form-category" required>
+                                            <option value="مأكولات">الوجبات الرئيسية</option>
+                                            <option value="مشروبات">المشروبات</option>
+                                            <option value="حلويات">الحلويات</option>
+                                            <option value="سلطات">السلطات</option>
+                                            <option value="مقبلات">المقبلات</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>السعر (شيكل)</label>
+                                        <input type="number" id="form-price" placeholder="0" min="0" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>رابط الصورة</label>
+                                    <input type="url" id="form-image" placeholder="https://example.com/image.jpg">
+                                </div>
+                                <div class="form-group">
+                                    <label>الوصف / المكونات</label>
+                                    <textarea id="form-description" rows="2" placeholder="وصف مختصر للصنف ومكوناته..." required></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary" id="btn-form-submit">
+                                        <i class="fas fa-save"></i> حفظ ونشر
+                                    </button>
+                                    <button type="button" class="btn-secondary" onclick="resetCrudForm()">
+                                        <i class="fas fa-times"></i> إلغاء
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Items Table -->
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-list"></i> أصناف المنيو</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الصنف</th>
+                                            <th>القسم</th>
+                                            <th>السعر</th>
+                                            <th>التحكم</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-table-rows"></tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
-                `;
-            });
-        }
+                </div>
+            </div>
+        </section>
+    </main>
 
-        function filterMenu(cat, element) {
-            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
-            element.classList.add('active');
-            buildCustomerMenuUI(cat);
-        }
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="images/logo.jpeg" alt="الملكي">
+                <div>
+                    <h3>مطبخ ومطعم الملكي</h3>
+                    <p>أشهى المأكولات الفلسطينية الأصيلة</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="tel:+970599000000"><i class="fas fa-phone"></i> اتصل بنا</a>
+                <a href="#"><i class="fab fa-whatsapp"></i> واتساب</a>
+                <a href="#"><i class="fab fa-instagram"></i> انستغرام</a>
+            </div>
+            <div class="footer-copy">
+                <p>© 2024 مطبخ ومطعم الملكي - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
 
-        function fireCustomerOrder(itemName) {
-            const timeString = new Date().toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
-            activeOrdersData.unshift({ text: `📱 طلب زبون: ${itemName}`, time: timeString });
-            localStorage.setItem('almalaki_luxury_orders', JSON.stringify(activeOrdersData));
-            alert(`✨ تم إرسال طلبك (${itemName}) بنجاح للمطبخ الملكي!`);
-        }
+    <!-- Login Dialog -->
+    <dialog id="login-dialog" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-user-lock"></i> تسجيل الدخول
+                </div>
+                <button class="modal-close" onclick="closeLogin()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input id="login-username" autocomplete="username" placeholder="admin أو waiter">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <div class="error-text" id="login-error"></div>
+                <p class="login-hint">
+                    <i class="fas fa-info-circle"></i>
+                    أدخل بيانات الدخول الخاصة بك
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary btn-full" onclick="doLogin()">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </div>
+        </div>
+    </dialog>
 
-        function buildAdminTableUI() {
-            const tbody = document.getElementById('admin-table-rows');
-            tbody.innerHTML = '';
-            currentMenuData.forEach(item => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td><b>${item.name}</b></td>
-                        <td>${item.category}</td>
-                        <td style="color:var(--primary); font-weight:700;">${item.price} شيكل</td>
-                        <td>
-                            <button class="action-icon-btn btn-tbl-edit" onclick="loadItemToForm(${item.id})"><i class="fas fa-pen"></i></button>
-                            <button class="action-icon-btn btn-tbl-delete" onclick="removeItemFromMenu(${item.id})"><i class="fas fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
 
-        function buildNotificationsUI() {
-            const box = document.getElementById('admin-notifications-container');
-            if(activeOrdersData.length === 0) { box.innerHTML = `<li>لا توجد طلبات واردة حتى الآن...</li>`; return; }
-            box.innerHTML = activeOrdersData.map(order => `
-                <li>
-                    <span>${order.text}</span>
-                    <span style="color:var(--text-muted); font-size:10px; white-space:nowrap; margin-right:10px;">${order.time}</span>
-                </li>
-            `).join('');
-        }
-
-        function processFormSubmit(e) {
-            e.preventDefault();
-            const id = document.getElementById('form-item-id').value;
-            const name = document.getElementById('form-name').value;
-            const category = document.getElementById('form-category').value;
-            const price = Number(document.getElementById('form-price').value);
-            const desc = document.getElementById('form-description').value;
-            const img = document.getElementById('form-image').value;
-
-            if(id) {
-                currentMenuData = currentMenuData.map(item => item.id == id ? {id: Number(id), name, category, price, desc, img} : item);
-            } else {
-                currentMenuData.push({ id: Date.now(), name, category, price, desc, img });
-            }
-            localStorage.setItem('almalaki_vector_db', JSON.stringify(currentMenuData));
-            document.getElementById('main-crud-form').reset();
-            document.getElementById('form-item-id').value = '';
-            alert("👑 تم حفظ وتحديث المنيو!");
-            buildAdminTableUI();
-        }
-
-        function loadItemToForm(id) {
-            const item = currentMenuData.find(i => i.id === id);
-            if(item) {
-                document.getElementById('form-item-id').value = item.id;
-                document.getElementById('form-name').value = item.name;
-                document.getElementById('form-category').value = item.category;
-                document.getElementById('form-price').value = item.price;
-                document.getElementById('form-description').value = item.desc;
-                document.getElementById('form-image').value = item.img || '';
-                window.scrollTo({ top: document.querySelector('.luxury-form').offsetTop - 80, behavior: 'smooth' });
-            }
-        }
-
-        function removeItemFromMenu(id) {
-            if(confirm("حذف هذا الصنف؟")) {
-                currentMenuData = currentMenuData.filter(item => item.id !== id);
-                localStorage.setItem('almalaki_vector_db', JSON.stringify(currentMenuData));
-                buildAdminTableUI();
-            }
-        }
-    </script>
+    <script src="./script.js"></script>
 </body>
 </html>
